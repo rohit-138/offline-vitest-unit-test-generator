@@ -1,0 +1,6 @@
+# Built by: node build.js
+vitest-ut-generator.html
+
+node_modules/
+coverage/
+.env*

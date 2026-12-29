@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitest test generator</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header><h1>Vitest test generator</h1><p>Runs entirely in this page. The pasted code is executed here to find out what it does.</p></header>
+<main>
+  <section>
+    <div class="bar"><h2>Your TypeScript</h2><select id="samples" aria-label="Load an example"><option value="">Load an example</option></select></div>
+    <textarea id="source" spellcheck="false" autocapitalize="off" aria-label="TypeScript source" placeholder="Paste a function, a class method, or a whole component or service file.&#10;&#10;Including the interfaces, enums and imports it uses gives better tests."></textarea>
+    <div class="fields">
+      <label>Class name, if you paste only methods<input id="className" placeholder="MyComponent" spellcheck="false"></label>
+      <label>Import path in the spec<input id="importPath" placeholder="Worked out from the name" spellcheck="false"></label>
+      <button id="generate" title="Ctrl+Enter">Generate tests</button>
+    </div>
+  </section>
+  <section>
+    <div class="bar"><h2>Generated spec</h2><button id="copy" disabled>Copy</button><button id="download" disabled>Download</button></div>
+    <pre id="output" tabindex="0" aria-label="Generated spec"></pre>
+    <p id="status" role="status"></p>
+  </section>
+</main>
+<ul id="warnings"></ul>
+<div id="report"></div>
+<script src="vendor/typescript.min.js"></script>
+<script src="vendor/rxjs.min.js"></script>
+<script src="src/analyze.js"></script>
+<script src="src/runner.js"></script>
+<script src="src/emitter.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
